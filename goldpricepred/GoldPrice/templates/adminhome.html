@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <div><h1>Prediction history</h1><p>Every prediction made by users, newest first.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>Total predictions</small><strong>{{ count }}</strong></div>
+    <div class="stat"><small>Average GLD</small><strong>{% if count %}${{ stats.avg|floatformat:2 }}{% else %}–{% endif %}</strong></div>
+    <div class="stat"><small>Highest</small><strong>{% if count %}${{ stats.high|floatformat:2 }}{% else %}–{% endif %}</strong></div>
+    <div class="stat"><small>Lowest</small><strong>{% if count %}${{ stats.low|floatformat:2 }}{% else %}–{% endif %}</strong></div>
+  </div>
+  <div class="table-wrap">
+    {% if gold %}
+    <table>
+      <thead><tr><th>#</th><th>SPX</th><th>USO</th><th>SLV</th><th>EUR/USD</th><th>Predicted GLD</th></tr></thead>
+      <tbody>
+      {% for i in gold %}
+        <tr><td>{{ i.id }}</td><td>{{ i.SPX|floatformat:2 }}</td><td>{{ i.USO|floatformat:2 }}</td><td>{{ i.SLV|floatformat:2 }}</td><td>{{ i.EUR_USD|floatformat:4 }}</td><td class="gold">${{ i.GOLD|floatformat:2 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">No predictions yet.</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

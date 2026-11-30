@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="panel">
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to make a prediction.</p>
+    {% include "messages.html" %}
+    <form method="post" novalidate>{% csrf_token %}
+      <div class="field"><label for="uname">Username</label><input id="uname" name="uname" type="text" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="psw">Password</label><input id="psw" name="psw" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-gold btn-block" type="submit">Sign in</button>
+    </form>
+    <p class="switch">New here? <a href="{% url 'register' %}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

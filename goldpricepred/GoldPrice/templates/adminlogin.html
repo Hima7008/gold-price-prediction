@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin login{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="panel">
+    <h1>Admin sign in</h1>
+    <p class="sub">Access the prediction history dashboard.</p>
+    {% include "messages.html" %}
+    <form method="post" novalidate>{% csrf_token %}
+      <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" required autofocus></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required></div>
+      <button class="btn btn-block" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

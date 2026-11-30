@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Prediction{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="panel wide result">
+    <div class="label">Predicted gold price (GLD)</div>
+    <div class="price">${{ price|floatformat:2 }}</div>
+    <div class="note">Estimated by a Random Forest model</div>
+    <div class="chips">
+      <div class="chip"><small>SPX</small><strong>{{ spx|floatformat:"-2" }}</strong></div>
+      <div class="chip"><small>USO</small><strong>{{ uso|floatformat:"-2" }}</strong></div>
+      <div class="chip"><small>SLV</small><strong>{{ slv|floatformat:"-2" }}</strong></div>
+      <div class="chip"><small>EUR / USD</small><strong>{{ eur|floatformat:"-4" }}</strong></div>
+    </div>
+    <a class="btn btn-gold btn-block" href="{% url 'data' %}">New prediction</a>
+  </div>
+</div>
+{% endblock %}

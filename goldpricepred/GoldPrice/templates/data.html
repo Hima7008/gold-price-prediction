@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Predict{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="panel wide">
+    <h1>Predict gold price</h1>
+    <p class="sub">Enter today's market values to estimate the GLD price.</p>
+    {% include "messages.html" %}
+    <form method="post" novalidate>{% csrf_token %}
+      <div class="row2">
+        <div class="field"><label for="spx">SPX · S&amp;P 500</label><input id="spx" name="spx" type="number" step="any" min="0" placeholder="e.g. 1447.16" value="{{ form.spx }}" required></div>
+        <div class="field"><label for="uso">USO · Crude oil</label><input id="uso" name="uso" type="number" step="any" min="0" placeholder="e.g. 78.47" value="{{ form.uso }}" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="slv">SLV · Silver</label><input id="slv" name="slv" type="number" step="any" min="0" placeholder="e.g. 15.18" value="{{ form.slv }}" required></div>
+        <div class="field"><label for="eur">EUR / USD</label><input id="eur" name="eur" type="number" step="any" min="0" placeholder="e.g. 1.47" value="{{ form.eur }}" required></div>
+      </div>
+      <button class="btn btn-gold btn-block" type="submit">Predict price</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
